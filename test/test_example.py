@@ -15,7 +15,14 @@ def driver():
 
 
 def test_selenium_web(driver):
-    url = "https://www.selenium.dev"
+    url = "https://www.selenium.dev/"
     driver.get(url)
     assert driver.title == "Selenium"
+    assert driver.current_url == url
+
+
+def test_pytest(driver):
+    url = "https://www.python.org/"
+    driver.get(url)
+    assert driver.title == "Python.org"
     assert driver.current_url == url
